@@ -331,3 +331,20 @@ h3 {font-size: 1.35rem;}
 .confirmation__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
 .confirmation .confirmation__phone { margin-top: 24px; font-size: .9rem; }
 .confirmation__phone a { white-space: nowrap; }
+
+
+.confirmation__icon svg {width: 30px; height: 30px;}
+@media (prefers-reduced-motion: no-preference) {
+  .confirmation__icon path {
+    stroke-dasharray: 1;
+    animation: draw-check 420ms ease-out 90ms both;
+  }
+  @keyframes draw-check {
+    from {stroke-dashoffset: 1;}
+    to {stroke-dashoffset: 0;}
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pcard__img img {transition: transform 280ms ease-out;}
+  .pcard:hover .pcard__img img {transform: scale(1.035);}
+}

@@ -25,15 +25,23 @@ const filters = [...document.querySelectorAll('[data-filter]')];
 const cards = [...document.querySelectorAll('[data-tags]')];
 const status = document.getElementById('catalog-status');
 if (status) {
-  function updateCatalog() {
+  function updateCatalog(animate = false) {
     const current = filters.filter(button => button.classList.contains('on') && button.dataset.filter !== 'all');
+    const showMotion = animate && !matchMedia('(prefers-reduced-motion: reduce)').matches;
     let count = 0;
     for (const card of cards) {
       const tags = card.dataset.tags.split(' ');
       const areas = current.filter(button => button.dataset.filter !== 'f2');
       const areaMatches = !areas.length || areas.some(button => tags.includes(button.dataset.filter));
       const floorsMatch = !current.some(button => button.dataset.filter === 'f2') || tags.includes('f2');
+      const wasHidden = card.hidden;
       card.hidden = !areaMatches || !floorsMatch;
+      if (showMotion && wasHidden && !card.hidden) {
+        card.animate(
+          [{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}],
+          {duration: 230, easing: 'ease-out'}
+        );
+      }
       if (!card.hidden) count++;
     }
     filters[0].classList.toggle('on', current.length === 0);
@@ -44,7 +52,7 @@ if (status) {
     button.addEventListener('click', () => {
       if (button.dataset.filter === 'all') filters.forEach(item => item.classList.remove('on'));
       else button.classList.toggle('on');
-      updateCatalog();
+      updateCatalog(true);
     });
   }
   updateCatalog();
