@@ -106,7 +106,7 @@ for (const form of document.querySelectorAll('form[data-email-form]')) {
 }
 
 
-const sectionsToReveal = document.querySelectorAll('[data-scroll-reveal] > .container, [data-scroll-cards]');
+const sectionsToReveal = document.querySelectorAll('[data-scroll-reveal] > .container, [data-scroll-cards], [data-scroll-gallery] > .gitem');
 if (sectionsToReveal.length && 'IntersectionObserver' in window) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const reveal = new IntersectionObserver((entries, observer) => {
