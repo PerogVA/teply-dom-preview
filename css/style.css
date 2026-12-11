@@ -464,3 +464,8 @@ h3 {font-size: 1.35rem;}
   @view-transition {navigation: none;}
   ::view-transition-old(root), ::view-transition-new(root) {animation: none;}
 }
+
+
+.page-copy {max-width: 760px;}
+.page-copy p {max-width: 70ch; margin-top: 16px; color: var(--muted);}
+.page-copy a {text-underline-offset: .16em;}
