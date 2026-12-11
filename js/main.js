@@ -29,6 +29,7 @@ if (status) {
     const current = filters.filter(button => button.classList.contains('on') && button.dataset.filter !== 'all');
     const showMotion = animate && !matchMedia('(prefers-reduced-motion: reduce)').matches;
     let count = 0;
+    let enteringCount = 0;
     for (const card of cards) {
       const tags = card.dataset.tags.split(' ');
       const areas = current.filter(button => button.dataset.filter !== 'f2');
@@ -39,7 +40,7 @@ if (status) {
       if (showMotion && wasHidden && !card.hidden) {
         card.animate(
           [{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}],
-          {duration: 230, easing: 'ease-out'}
+          {duration: 260, delay: enteringCount++ * 55, easing: 'ease-out', fill: 'backwards'}
         );
       }
       if (!card.hidden) count++;
@@ -105,7 +106,7 @@ for (const form of document.querySelectorAll('form[data-email-form]')) {
 }
 
 
-const sectionsToReveal = document.querySelectorAll('[data-scroll-reveal] > .container');
+const sectionsToReveal = document.querySelectorAll('[data-scroll-reveal] > .container, [data-scroll-cards]');
 if (sectionsToReveal.length && 'IntersectionObserver' in window) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const reveal = new IntersectionObserver((entries, observer) => {
@@ -113,10 +114,15 @@ if (sectionsToReveal.length && 'IntersectionObserver' in window) {
       if (!entry.isIntersecting) continue;
       observer.unobserve(entry.target);
       if (reducedMotion.matches || entry.target.contains(document.activeElement)) continue;
-      entry.target.animate(
-        [{opacity: .45, transform: 'translateY(16px)'}, {opacity: 1, transform: 'translateY(0)'}],
-        {duration: 480, easing: 'cubic-bezier(.2,.7,.25,1)'}
-      );
+      const cards = entry.target.hasAttribute('data-scroll-cards')
+        ? [...entry.target.children]
+        : [entry.target];
+      cards.forEach((card, index) => {
+        card.animate(
+          [{opacity: .45, transform: 'translateY(16px)'}, {opacity: 1, transform: 'translateY(0)'}],
+          {duration: 480, delay: index * 75, easing: 'cubic-bezier(.2,.7,.25,1)', fill: 'backwards'}
+        );
+      });
     }
   }, {rootMargin: '0px 0px -24px'});
   for (const section of sectionsToReveal) {
