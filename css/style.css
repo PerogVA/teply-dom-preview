@@ -298,3 +298,36 @@ h3 {font-size: 1.35rem;}
   html {scroll-behavior: auto;}
   *, *::before, *::after {transition: none !important;}
 }
+
+.confirmation {
+  min-height: 66vh;
+  display: grid;
+  place-items: center;
+  padding: clamp(36px, 8vw, 100px) 20px;
+  background: radial-gradient(ellipse at top, var(--cream), var(--bg) 72%);
+}
+.confirmation__card {
+  width: min(100%, 700px);
+  text-align: center;
+  padding: clamp(24px, 6vw, 64px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.confirmation__icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  aspect-ratio: 1;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  color: var(--brown-deep);
+  background: var(--cream);
+  font-size: 30px;
+}
+.confirmation h1 { font-size: clamp(2.2rem, 5vw, 3.65rem); }
+.confirmation p { max-width: 42ch; margin: 18px auto 0; color: var(--muted); }
+.confirmation__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+.confirmation .confirmation__phone { margin-top: 24px; font-size: .9rem; }
+.confirmation__phone a { white-space: nowrap; }

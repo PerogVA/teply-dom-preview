@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Отправка обращения — Тёплый Дом</title>
+<title>Заявка отправлена — Тёплый Дом</title>
 <meta name="robots" content="noindex">
 
 <meta property="og:type" content="website">
@@ -22,16 +22,18 @@
   </div>
 </header>
 <main id="content" tabindex="-1">
-
-<section class="section" style="min-height:60vh;display:flex;align-items:center">
-  <div class="container center">
-    <div style="font-size:4rem;margin-bottom:16px">✅</div>
-    <h1>Спасибо за заявку</h1><p class="muted" style="margin:16px 0 24px">Заявка отправлена. Если вопрос срочный, <a href="tel:+79119205574">позвоните нам</a>.</p><a class="btn btn--primary" href="index.html">На главную</a>
-    <a class="btn btn--outline" href="catalog.html">Смотреть проекты</a>
-  </div>
-</section>
-
-
+  <section class="confirmation">
+    <article class="confirmation__card" aria-labelledby="confirmation-title">
+      <div class="confirmation__icon" aria-hidden="true">✓</div>
+      <h1 id="confirmation-title">Спасибо! Заявка отправлена</h1>
+      <p>Свяжемся с вами по указанному номеру, чтобы обсудить проект и подготовить смету.</p>
+      <div class="confirmation__actions">
+        <a class="btn btn--primary" href="catalog.html">Смотреть проекты <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--outline" href="index.html">На главную</a>
+      </div>
+      <p class="confirmation__phone">Нужно обсудить проект сейчас? <a href="tel:+79119205574">+7 911 920-55-74</a></p>
+    </article>
+  </section>
 </main>
 <footer class="footer">
   <div class="container footer__grid">
