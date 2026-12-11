@@ -63,28 +63,35 @@ if (dialog) {
   }
 }
 
-for (const form of document.querySelectorAll('form[action^="/api/"]')) {
-  const submit = form.querySelector('button[type="submit"]');
-  const error = form.querySelector('.form-error');
+for (const form of document.querySelectorAll('form[data-email-form]')) {
+  const button = form.querySelector('button[type="submit"]');
+  const message = form.querySelector('.form-error');
+  const label = button.textContent;
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (submit.disabled) return;
-    submit.disabled = true;
-    error.hidden = true;
+    if (button.disabled) return;
+    button.disabled = true;
+    button.textContent = 'Отправляем…';
+    message.hidden = true;
     try {
-      const response = await fetch(form.action, {
+      const endpoint = new URL(form.action);
+      endpoint.pathname = '/ajax' + endpoint.pathname;
+      const response = await fetch(endpoint, {
         method: 'POST',
         body: new URLSearchParams(new FormData(form)),
-        headers: { Accept: 'application/json' }
+        headers: {Accept: 'application/json'}
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error);
-      location.assign(result.redirect);
-    } catch (failure) {
-      error.textContent = failure instanceof TypeError ? 'Связь с сервером недоступна. Попробуйте ещё раз.' : failure.message;
-      error.hidden = false;
+      if (!response.ok || (result.success !== true && result.success !== 'true')) {
+        throw new Error('FormSubmit did not confirm submission');
+      }
+      location.assign(new URL('thankyou.html', location.href).href);
+    } catch {
+      message.hidden = false;
+      message.textContent = 'Не удалось подтвердить отправку. Можно повторить попытку или позвонить нам.';
     } finally {
-      submit.disabled = false;
+      button.disabled = false;
+      button.textContent = label;
     }
   });
 }

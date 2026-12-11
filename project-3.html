@@ -86,7 +86,7 @@
 <section class="section section--brown" id="calc">
   <div class="container">
 
-<form class="leadform" action="https://formsubmit.co/TDom@yandex.ru" method="post">
+<form class="leadform" action="https://formsubmit.co/TDom@yandex.ru" method="post" data-email-form>
     <h3>Смета на дом «Семейный»</h3>
     <input type="hidden" name="_subject" value="Тёплый Дом — новая заявка: Семейный">
     <input type="hidden" name="_next" value="https://perogva.github.io/teply-dom-preview/thankyou.html">
@@ -99,6 +99,7 @@
     <label>Телефон<input name="Телефон" type="tel" inputmode="tel" pattern="(?:\+?[78] ?)?(?:[0-9]{3}|\([0-9]{3}\))[ .\-]?[0-9]{3}[ .\-]?[0-9]{2}[ .\-]?[0-9]{2}" title="Например: +7 900 000-00-00" autocomplete="tel" maxlength="32" required></label><label>Расскажите об участке и проекте <span>(необязательно)</span><textarea name="Пожелания" rows="3" maxlength="2000"></textarea></label>
     <p class="form-privacy">Имя, телефон и пожелания передаются через FormSubmit для ответа на обращение. <a href="privacy.html">Обработка данных</a>.</p>
 
+    <p class="form-error" role="alert" hidden></p>
     <button class="btn btn--primary" type="submit">Запросить смету</button>
   </form>
   </div>
@@ -128,5 +129,5 @@
   <div class="footer__copy">© 2016–2026 ООО «Тёплый Дом» · <a href="privacy.html">Обработка данных</a></div>
 </footer>
 <dialog class="image-dialog" id="lightbox"><button type="button" aria-label="Закрыть фото">×</button><img alt=""></dialog>
-<script src="js/main.js"></script>
+<script src="js/main.js?v=email-confirmation"></script>
 </body></html>
